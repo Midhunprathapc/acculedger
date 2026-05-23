@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Bills | AccuLedger</title>
+
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",Tahoma,sans-serif;}
+body{margin:0;background:#f5f8ff;}
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* TOPBAR */
+.topbar{
+height:64px;
+background:white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 28px;
+border-bottom:1px solid #e5e7eb;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.brand{
+font-size:22px;
+font-weight:700;
+color:#0d6efd;
+}
+
+.top-actions{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.top-actions a{
+padding:8px 14px;
+background:#0d6efd;
+color:white;
+border-radius:6px;
+text-decoration:none;
+font-weight:600;
+font-size:13px;
+}
+
+/* LAYOUT */
+.wrapper{
+display:flex;
+min-height:calc(100vh - 64px);
+}
+
+/* SIDEBAR */
+.sidebar{
+width:250px;
+background:linear-gradient(180deg,#0d6efd,#084298);
+color:white;
+display:flex;
+flex-direction:column;
+}
+
+.nav-links{
+padding:20px 0;
+}
+
+.nav-links a{
+display:block;
+padding:14px 26px;
+color:white;
+text-decoration:none;
+transition:.2s;
+}
+
+.nav-links a:hover{
+background:rgba(255,255,255,.18);
+padding-left:32px;
+}
+
+.nav-links a.active{
+background:rgba(255,255,255,.25);
+font-weight:600;
+}
+
+.dropdown-btn {
+  padding: 14px 26px;
+  text-decoration: none;
+  font-size: 16px;
+  color: white;
+  display: block;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: .2s;
+  font-family: inherit;
+}
+.dropdown-btn:hover {
+  background: rgba(255,255,255,.18);
+  padding-left: 32px;
+}
+.dropdown-container {
+  display: none;
+  background-color: rgba(0,0,0,0.1);
+}
+.dropdown-container a {
+  padding: 10px 26px 10px 40px;
+  font-size: 14px;
+}
+.dropdown-container a.active {
+  background:rgba(255,255,255,.25);
+}
+.caret {
+  float: right;
+}
+
+/* MAIN */
+.main{
+flex-grow:1;
+padding:40px;
+}
+
+.page-title{
+font-size:26px;
+margin-bottom:6px;
+}
+
+.page-sub{
+color:#6c757d;
+margin-bottom:30px;
+font-size:14px;
+}
+
+.card-box {
+background: white;
+padding: 25px;
+border-radius: 14px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+margin-bottom: 25px;
+}
+
+.card-box-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.card-box-header h4 {
+font-weight: 700;
+color: #0d6efd;
+margin: 0;
+font-size: 20px;
+}
+
+.actions-top {
+display: flex;
+gap: 10px;
+}
+
+.actions-filters {
+display: flex;
+gap: 15px;
+margin-bottom: 20px;
+}
+
+.actions-filters select, .actions-filters input, .actions-filters button {
+padding: 8px 12px;
+border: 1px solid #ced4da;
+border-radius: 6px;
+font-size: 14px;
+}
+
+.actions-filters button {
+background: #0d6efd;
+color: white;
+border: none;
+cursor: pointer;
+font-weight: 600;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:16px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #e5e7eb;
+text-align:left;
+}
+
+th{
+background:#0d6efd;
+color:white;
+}
+
+tr:hover{
+background:#f2f7ff;
+}
+
+/* BUTTONS */
+.btn{
+padding:8px 14px;
+border-radius:6px;
+text-decoration:none;
+font-size:13px;
+font-weight:600;
+display: inline-block;
+}
+
+.btn-primary{background:#0d6efd;color:white;}
+.btn-success{background:#198754;color:white;}
+
+.badge{
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+color: white;
+}
+
+.badge-success { background:#198754; }
+.badge-warning { background:#ffc107; color: black; }
+.badge-secondary { background:#6c757d; }
+
+/* ===== RESPONSIVE ===== */
+.menu-toggle{
+    display:none;
+    font-size:22px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#0d6efd;
+}
+
+@media (max-width:900px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .sidebar{
+        position:fixed;
+        left:-260px;
+        top:64px;
+        height:100%;
+        width:250px;
+        z-index:999;
+        transition:.3s;
+        flex-direction:column;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .nav-links{
+        display:block;
+    }
+
+    .nav-links a{
+        display:block;
+        text-align:left;
+        padding:14px 26px;
+        border:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+}
+/* message */
+.msg {
+    position: relative;
+    padding:12px 40px 12px 14px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.msg.error {background:#ffe5e5;color:#b02a37;}
+.msg.success {background:#e7f7ee;color:#0f5132;}
+
+.close-msg{
+    position:absolute;
+    right:12px;
+    top:8px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    opacity:0.6;
+}
+</style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+     <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="brand">AccuLedger</div>
+
+    <div class="top-actions">
+      <span>{{ request.user.first_name }} {{ request.user.last_name }}</span>
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="nav-links">
+        <a href="{% url 'company_dashboard' %}">Dashboard</a>
+        <a href="#" onclick="alert('Staff Menu Not Supported here yet'); return false;">Staff Management</a>
+        <button class="dropdown-btn active" onclick="this.classList.toggle('active'); var dropdownContent = this.nextElementSibling; if (dropdownContent.style.display === 'block') { dropdownContent.style.display = 'none'; } else { dropdownContent.style.display = 'block'; }">
+          Purchase <span class="caret">▾</span>
+        </button>
+        <div class="dropdown-container" style="display: block;">
+          <a href="{% url 'company_purchasebill' %}" class="active">Payment Bills</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      {% if messages %}
+          {% for message in messages %}
+              <div class="msg {{ message.tags }}">
+                  {{ message }}
+                  <span class="close-msg" onclick="this.parentElement.remove()">×</span>
+              </div>
+          {% endfor %}
+      {% endif %}
+
+      <h2 class="page-title">Payment Bills</h2>
+      <p class="page-sub">Manage your purchase bills</p>
+
+      <div class="card-box">
+        <div class="card-box-header">
+            <h4>Bill List</h4>
+            <div class="actions-top">
+                <button class="btn btn-success" onclick="exportTableToExcel('billsTable', 'purchase_bills')">↓ Export Excel</button>
+                <a href="{% url 'company_add_purchasebill' %}" class="btn btn-primary">+ Add Bill</a>
+            </div>
+        </div>
+
+        <form method="GET" class="actions-filters">
+            <select name="sort">
+                <option value="All" {% if current_sort == 'All' %}selected{% endif %}>Sort By: All</option>
+                <option value="Bill number" {% if current_sort == 'Bill number' %}selected{% endif %}>Sort By: Bill number</option>
+                <option value="Vendor name" {% if current_sort == 'Vendor name' %}selected{% endif %}>Sort By: Vendor name</option>
+            </select>
+            <select name="status">
+                <option value="All" {% if current_status == 'All' %}selected{% endif %}>Filter By: All</option>
+                <option value="Save" {% if current_status == 'Save' %}selected{% endif %}>Filter By: Save</option>
+                <option value="Draft" {% if current_status == 'Draft' %}selected{% endif %}>Filter By: Draft</option>
+            </select>
+            <button type="submit">Apply</button>
+        </form>
+
+        <div style="overflow-x: auto;">
+            <table id="billsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date</th>
+                  <th>Bill number</th>
+                  <th>Vendor name</th>
+                  <th>Mail id</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for bill in bills %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ bill.date }}</td>
+                  <td>{{ bill.bill_number }}</td>
+                  <td>{{ bill.vendor_name }}</td>
+                  <td>{{ bill.mail_id }}</td>
+                  <td>₹ {{ bill.amount }}</td>
+                  <td>
+                    {% if bill.status == 'Save' %}
+                        <span class="badge badge-success">Save</span>
+                    {% else %}
+                        <span class="badge badge-secondary">Draft</span>
+                    {% endif %}
+                  </td>
+                  <td>₹ {{ bill.balance }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center;">No bills found.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("show");
+}
+
+function exportTableToExcel(tableID, filename = ''){
+    var downloadLink;
+    var dataType = 'application/vnd.ms-excel';
+    var tableSelect = document.getElementById(tableID);
+    var tableHTML = tableSelect.outerHTML.replace(/ /g, '%20');
+    
+    // Specify file name
+    filename = filename?filename+'.xls':'excel_data.xls';
+    
+    // Create download link element
+    downloadLink = document.createElement("a");
+    
+    document.body.appendChild(downloadLink);
+    
+    if(navigator.msSaveOrOpenBlob){
+        var blob = new Blob(['\ufeff', tableHTML], {
+            type: dataType
+        });
+        navigator.msSaveOrOpenBlob( blob, filename);
+    }else{
+        // Create a link to the file
+        downloadLink.href = 'data:' + dataType + ', ' + tableHTML;
+    
+        // Setting the file name
+        downloadLink.download = filename;
+        
+        //triggering the function
+        downloadLink.click();
+    }
+}
+</script>
+</body>
+</html>
